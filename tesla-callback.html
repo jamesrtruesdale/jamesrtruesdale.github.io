@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Tesla authorisation</title><style>body{font:18px system-ui;max-width:680px;margin:60px auto;padding:20px;color:#222}textarea{width:100%;height:150px;font:14px monospace}button{padding:12px;margin-top:12px}p{line-height:1.5}</style></head><body>
+<h1>Tesla authorisation</h1><p id="status">No authorisation response received. Start the setup command on your VM first.</p><textarea id="result" aria-label="Authorisation response" readonly hidden></textarea><button id="copy" hidden>Copy response</button>
+<script>
+const params=new URLSearchParams(location.search);
+history.replaceState(null,'',location.pathname);
+const code=params.get('code'),state=params.get('state');
+if(code&&state&&!params.has('error')){
+ const result=document.getElementById('result');result.value=JSON.stringify({code,state});result.hidden=false;
+ document.getElementById('status').textContent='Copy this response and paste it into the waiting Tesla setup command in your terminal. Do not paste it into chat. You can close this page after setup succeeds.';
+ const button=document.getElementById('copy');button.hidden=false;button.onclick=async()=>{try{await navigator.clipboard.writeText(result.value);button.textContent='Copied'}catch{result.select();button.textContent='Select and copy the response'}};
+}else if(params.has('error')){document.getElementById('status').textContent='Tesla authorisation was not completed. Return to the terminal and restart setup.'}
+</script></body></html>
